@@ -1,7 +1,29 @@
-﻿# Heart Rate Monitor
+﻿# Galaxy Pulse
 
-This is a very simple Android app to measure your heart rate, using your phone's heart rate sensor. Optionally, it can also save measurements to an internal database.
+Monitor nativo de ritmo cardíaco en Android diseñado con interfaz **AMOLED Pulse** (`#000000`) para teléfonos con sensor óptico integrado (como Samsung Galaxy S7, S7 Edge, S8, S9, S10 y dispositivos compatibles), sin necesidad de Samsung Health ni cuentas en la nube.
 
-I mainly made this app because I wanted to get readings from the sensor without using Samsung Health. It should work with all phones that have an integrated heart rate sensor like the Samsung Galaxy S7, S8, S9, S10 and more.
+## Capturas de pantalla (Samsung Galaxy S7 Edge)
 
-This app is **unmaintained**, as I sadly no longer use a phone with a heart rate sensor. It is a very basic app, so it should still work fine for a long time.
+| Pantalla Principal (AMOLED Pulse) | Historial & Tendencia |
+| :---: | :---: |
+| <img src="screenshots/home-amoled.png" alt="Pantalla principal de Galaxy Pulse" width="280" /> | <img src="screenshots/history-amoled.png" alt="Pantalla de historial de Galaxy Pulse" width="280" /> |
+
+## Características principales
+
+- **UI 100% nativa AMOLED Pulse:** fondo negro puro `#000000`, halo concéntrico en `Canvas` (`PulseHaloView`) y onda de latidos en vivo sincronizada con cada detección real del sensor (`PulseWaveView`).
+- **Calibración de 10 segundos y filtrado estadístico:** descarta picos atípicos, oculta los números durante la calibración y calcula un promedio recortado (trimmed mean) junto con **Mín / Máx** y **Zona cardíaca**.
+- **Evaluación post-medición y HRV (RMSSD):** hoja inferior AMOLED que clasifica tu frecuencia en reposo, analiza estabilidad del ritmo, estima HRV/estrés a partir de los intervalos reales entre latidos y compara contra tu historial personal.
+- **Historial con gráfica nativa y exportación:** gráfica de tendencia en `Canvas` con banda normal (`60–100 bpm`), deslizar para borrar con *Deshacer*, y exportación a `.csv` o resumen de texto.
+- **Widget AMOLED en segundo plano:** escanea directamente desde el escritorio mediante *Foreground Service* sin abrir la app y actualiza el resultado en el propio widget.
+- **Recordatorio diario offline:** notificación local programable desde *Ajustes* (reprogramable tras reinicios).
+- **Optimización Release (R8):** build final minificada y con recorte de recursos (`~2.3 MB`).
+
+## Compilación
+
+```bash
+./gradlew testDebugUnitTest assembleRelease
+```
+
+## Licencia
+
+Distribuido bajo licencia **GPL-3.0** (basado originalmente en [Eco-Gaming/HeartRateMonitor](https://github.com/Eco-Gaming/HeartRateMonitor)).
