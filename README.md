@@ -4,9 +4,20 @@ Monitor nativo de ritmo cardíaco en Android diseñado con interfaz **AMOLED Pul
 
 ## Capturas de pantalla (Samsung Galaxy S7 Edge)
 
-| Pantalla Principal (AMOLED Pulse) | Evaluación & HRV | Historial & Tendencia | Widget AMOLED |
-| :---: | :---: | :---: | :---: |
-| <img src="screenshots/home-amoled.png" alt="Pantalla principal de Galaxy Pulse" width="200" /> | <img src="screenshots/evaluation-amoled.png" alt="Evaluación clínica y HRV de Galaxy Pulse" width="200" /> | <img src="screenshots/history-amoled.png" alt="Pantalla de historial de Galaxy Pulse" width="200" /> | <img src="screenshots/widget-amoled.png" alt="Widget AMOLED de Galaxy Pulse" width="200" /> |
+<table>
+  <tr>
+    <td align="center" width="25%"><strong>Pantalla Principal</strong></td>
+    <td align="center" width="25%"><strong>Evaluación &amp; HRV</strong></td>
+    <td align="center" width="25%"><strong>Historial &amp; Tendencia</strong></td>
+    <td align="center" width="25%"><strong>Widget AMOLED</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="screenshots/home-amoled.png" alt="Pantalla principal de Galaxy Pulse" width="220" /></td>
+    <td align="center" width="25%"><img src="screenshots/evaluation-amoled.png" alt="Evaluación clínica y HRV de Galaxy Pulse" width="220" /></td>
+    <td align="center" width="25%"><img src="screenshots/history-amoled.png" alt="Pantalla de historial de Galaxy Pulse" width="220" /></td>
+    <td align="center" width="25%"><img src="screenshots/widget-amoled.png" alt="Widget AMOLED de Galaxy Pulse" width="220" /></td>
+  </tr>
+</table>
 
 ## Características principales
 
