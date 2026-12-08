@@ -1,0 +1,181 @@
+<resources>
+    <string name="about_view">Acerca de</string>
+    <string name="settings_view">Ajustes</string>
+    <string name="home_view">Inicio</string>
+    <string name="history_view">Historial</string>
+
+    <string name="text_heart_rate_idle">--</string>
+    <string name="text_heart_rate_average">%1$s</string>
+    <string name="label_session_average">Promedio</string>
+    <string name="label_min_max">Mín / Máx</string>
+    <string name="label_current_zone">Zona</string>
+    <string name="status_ready">Sensor listo</string>
+    <string name="status_measuring">Midiendo pulso...</string>
+    <string name="status_place_finger">Coloca tu dedo</string>
+    <string name="status_no_contact">Sin contacto</string>
+    <string name="status_calibrating">Calibrando...</string>
+    <string name="status_calibrating_countdown">Calibrando · %1$ds</string>
+    <string name="status_good_signal">Buena señal</string>
+    <string name="status_high_precision">Alta precisión</string>
+    <string name="status_locked">Lectura estable</string>
+    <string name="status_stable">Señal estable</string>
+    <string name="status_saved">Guardado en historial</string>
+    <string name="status_no_sensor">Sin sensor óptico</string>
+
+    <string name="hint_idle">Apoya la yema suavemente sobre el sensor trasero</string>
+    <string name="hint_place_finger">Cubre el sensor trasero sin presionar demasiado</string>
+    <string name="hint_hold_still">No muevas el dedo — filtrando ruido inicial...</string>
+    <string name="hint_stabilizing">Mantén quieto el dedo para mayor precisión</string>
+    <string name="hint_stable_ready">Precisión óptima alcanzada — ya puedes detener</string>
+    <string name="hint_saved_summary">Promedio filtrado %1$d bpm (%2$d muestras limpias)</string>
+    <string name="hint_no_sensor">No se detectó un sensor óptico de ritmo cardíaco</string>
+
+    <string name="precision_idle">Precisión de señal · En espera</string>
+    <string name="precision_waiting_contact">Esperando contacto del dedo...</string>
+    <string name="precision_calibrating">Calibrando sensor óptico...</string>
+    <string name="precision_calibrating_countdown">Calibrando sensor · %1$ds restantes</string>
+    <string name="precision_auto_capturing">Capturando lectura final · %1$ds</string>
+    <string name="precision_sampling">Precisión · %1$d muestras · ±%2$d bpm</string>
+    <string name="precision_locked">Lectura estable · %1$d muestras · ±%2$d bpm</string>
+    <string name="precision_completed">Guardado · %1$d muestras · ±%2$d bpm</string>
+    <string name="wave_tag_sensor">LATIDO REAL</string>
+    <string name="wave_tag_ppg">PPG REAL</string>
+    <string name="wave_tag_bpm">BPM REAL</string>
+    <string name="eval_tap_review">Toca para ver evaluación</string>
+
+    <string name="eval_section_factors">Factores revisados</string>
+    <string name="eval_badge_optimal">FRECUENCIA ÓPTIMA</string>
+    <string name="eval_badge_athletic">BAJA / ATLÉTICA</string>
+    <string name="eval_badge_good">NORMAL SALUDABLE</string>
+    <string name="eval_badge_borderline">NORMAL-ALTA</string>
+    <string name="eval_badge_elevated">ELEVADA</string>
+    <string name="eval_badge_very_high">MUY ELEVADA</string>
+    <string name="eval_badge_attention">MUY BAJA</string>
+
+    <string name="eval_title_optimal">Excelente frecuencia en reposo</string>
+    <string name="eval_title_athletic">Frecuencia baja / atlética</string>
+    <string name="eval_title_normal">Frecuencia normal saludable</string>
+    <string name="eval_title_high_normal">Límite superior del rango normal</string>
+    <string name="eval_title_elevated">Frecuencia elevada</string>
+    <string name="eval_title_very_high">Frecuencia significativamente alta</string>
+    <string name="eval_title_very_low">Frecuencia muy baja (bradicardia)</string>
+
+    <string name="eval_detail_optimal">Tu pulso está en el tramo más saludable del rango normal en reposo (60–100 bpm), lo que suele indicar buena eficiencia cardiovascular.</string>
+    <string name="eval_detail_athletic">Por debajo de 60 bpm suele ser muy buena señal si entrenas con regularidad. Si no haces ejercicio aeróbico frecuente, vigila si hay mareos o fatiga.</string>
+    <string name="eval_detail_normal">Tu pulso se encuentra cómodamente dentro del rango normal en reposo para adultos (60–100 bpm). Es una buena frecuencia.</string>
+    <string name="eval_detail_high_normal">Sigue dentro del rango normal (60–100 bpm), pero cerca del límite superior. El estrés, café, deshidratación o poco descanso suelen elevarlo.</string>
+    <string name="eval_detail_elevated">Supera el rango normal en reposo (100 bpm). Es normal tras caminar, esfuerzo físico o estrés; si estás en reposo total conviene volver a medir.</string>
+    <string name="eval_detail_very_high">Está muy por encima del rango normal en reposo. Si no acabas de hacer ejercicio intenso, descansa y vigila tu pulso.</string>
+    <string name="eval_detail_very_low">Está notablemente por debajo de 60 bpm. Puede ocurrir en deportistas de alto rendimiento, pero si sientes mareo o debilidad consulta a un médico.</string>
+
+    <string name="eval_rec_optimal">Recomendación: Resultado saludable. No se observan señales de alerta en esta toma.</string>
+    <string name="eval_rec_athletic">Recomendación: Muy bien si entrenas y te sientes bien; consulta a un profesional si notas mareos o cansancio inusual.</string>
+    <string name="eval_rec_normal">Recomendación: Frecuencia buena y estable. Mantener buena hidratación y descanso ayuda a conservarla.</string>
+    <string name="eval_rec_high_normal">Recomendación: Descansa sentado 5 minutos, toma agua y repite la toma para confirmar tu pulso basal.</string>
+    <string name="eval_rec_elevated">Recomendación: Reposa 5 minutos y vuelve a medir. Si persiste sobre 100 bpm en reposo, consulta con un médico.</string>
+    <string name="eval_rec_very_high">Recomendación: Siéntate a descansar y repite la medición. Busca valoración médica si persiste o sientes malestar.</string>
+    <string name="eval_rec_very_low">Recomendación: Repite la lectura quieto. Consulta con un médico si presentas mareo, debilidad o falta de aire.</string>
+    <string name="eval_rec_repeat_tip">Nota: La toma fue corta o hubo movimiento del dedo; repetir ~8 segundos quieto mejora la precisión.</string>
+
+    <string name="eval_stability_very_steady">• Ritmo: Muy estable (variación ±%1$d bpm)</string>
+    <string name="eval_stability_normal">• Ritmo: Estabilidad normal (variación ±%1$d bpm)</string>
+    <string name="eval_stability_irregular">• Ritmo: Variación alta (±%1$d bpm — posible movimiento)</string>
+    <string name="eval_stability_insufficient">• Ritmo: Pocas muestras para evaluar regularidad</string>
+
+    <string name="eval_hrv_relaxed">• HRV / Estrés: Relajado / estrés bajo (RMSSD ~%1$d ms)</string>
+    <string name="eval_hrv_balanced">• HRV / Estrés: Equilibrado / normal (RMSSD ~%1$d ms)</string>
+    <string name="eval_hrv_moderate_stress">• HRV / Estrés: Estrés moderado (RMSSD ~%1$d ms)</string>
+    <string name="eval_hrv_high_stress">• HRV / Estrés: Tensión / estrés elevado (RMSSD ~%1$d ms)</string>
+    <string name="eval_hrv_insufficient">• HRV / Estrés: Requiere lectura continua más larga (~15–20s)</string>
+
+    <string name="eval_reliability_high">• Calidad: Confiabilidad alta (%1$d muestras limpias en %2$ds)</string>
+    <string name="eval_reliability_medium">• Calidad: Confiabilidad media (%1$d muestras en %2$ds)</string>
+    <string name="eval_reliability_low">• Calidad: Confiabilidad baja (%1$d muestras en %2$ds — mantén ~8s)</string>
+
+    <string name="eval_baseline_same">• Historial: Acorde a tu promedio habitual (%1$d bpm)</string>
+    <string name="eval_baseline_higher">• Historial: +%1$d bpm sobre tu promedio habitual (%2$d bpm)</string>
+    <string name="eval_baseline_lower">• Historial: -%1$d bpm debajo de tu promedio habitual (%2$d bpm)</string>
+    <string name="eval_baseline_first">• Historial: Guardado como tu primera referencia personal</string>
+
+    <string name="eval_range_format">Rango: %1$d–%2$d bpm</string>
+    <string name="eval_precision_format">Precisión: %1$d%%</string>
+    <string name="eval_disclaimer">Orientación informativa basada en rangos en reposo para adultos (60–100 bpm); no sustituye un diagnóstico médico.</string>
+    <string name="eval_btn_remeasure">Medir de nuevo</string>
+    <string name="eval_btn_ok">Entendido</string>
+    <string name="zone_idle">--</string>
+    <string name="zone_resting">Reposo</string>
+    <string name="zone_normal">Normal</string>
+    <string name="zone_elevated">Elevado</string>
+    <string name="zone_intense">Intenso</string>
+
+    <string name="button_measure_heart_rate">Medir pulso</string>
+    <string name="button_measure_heart_rate_stop">Detener medición</string>
+
+    <string name="body_sensors_permission_dialog_title">Permiso de sensores requerido</string>
+    <string name="body_sensors_permission_dialog_message">Se necesita permiso de sensores corporales para medir tu ritmo cardíaco. Actívalo en los ajustes de la app.</string>
+    <string name="body_sensors_permission_dialog_go_to_settings">Ir a Ajustes</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="about_version_badge">v2.0.0 · AMOLED Pulse</string>
+    <string name="about_sensor_tag">Sensor Óptico Nativo</string>
+
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Seguir sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="amoled_theme">Tema AMOLED negro puro</string>
+    <string name="amoled_theme_summary">Usa fondo negro puro (#000000) optimizado para pantallas OLED</string>
+
+    <string name="settings_measurement">Medición</string>
+    <string name="auto_stop_title">Detención automática</string>
+    <string name="auto_stop_summary">Finaliza, guarda y evalúa automáticamente tras 10s de calibración + 5s de lectura</string>
+    <string name="keep_screen_on_title">Mantener pantalla encendida</string>
+    <string name="keep_screen_on_summary">Evita que la pantalla se apague durante la medición</string>
+    <string name="beat_haptics_title">Vibración en cada latido</string>
+    <string name="beat_haptics_summary">Pulso háptico sutil sincronizado con cada latido real</string>
+
+    <string name="settings_history">Historial</string>
+    <string name="save_history">Guardar historial</string>
+    <string name="save_history_summary">Guarda las mediciones localmente en SQLite</string>
+    <string name="clear_history">Borrar historial</string>
+    <string name="clear_history_dialog_message">¿Borrar todo el historial de mediciones?</string>
+    <string name="history_no_entries">Sin mediciones aún</string>
+    <string name="history_no_entries_sub">Inicia una lectura en Inicio y aparecerá aquí automáticamente.</string>
+    <string name="history_summary_count">Registros</string>
+    <string name="history_summary_avg">Promedio</string>
+    <string name="history_summary_last">Último</string>
+    <string name="history_trend_title">Tendencia reciente</string>
+    <string name="history_trend_band">Normal 60–100 bpm</string>
+    <string name="history_swipe_hint">Desliza a la izquierda en un registro para borrar</string>
+    <string name="history_entry_deleted">Medición eliminada</string>
+    <string name="history_undo">Deshacer</string>
+
+    <string name="export_history">Exportar / Compartir</string>
+    <string name="export_dialog_title">Exportar historial</string>
+    <string name="export_option_csv">Exportar archivo CSV (.csv)</string>
+    <string name="export_option_summary">Compartir resumen de texto</string>
+    <string name="export_share_subject">Galaxy Pulse — Historial de Ritmo Cardíaco</string>
+    <string name="export_summary_header">Galaxy Pulse — Resumen de Ritmo Cardíaco</string>
+    <string name="export_summary_stats">Registros: %1$d | Promedio: %2$d bpm | Mín: %3$d | Máx: %4$d</string>
+
+    <string name="alert_dialog_show_history">Mostrar historial</string>
+    <string name="alert_dialog_recent_measurements">Mediciones recientes:</string>
+    <string name="alert_dialog_close">Cerrar</string>
+
+    <string name="widget_description">Último pulso registrado y botón de escaneo rápido</string>
+    <string name="widget_no_data">Sin lecturas aún</string>
+    <string name="widget_btn_scan">Escanear</string>
+    <string name="widget_btn_stop">Detener</string>
+    <string name="widget_scanning_notif">Escaneando pulso desde el widget...</string>
+    <string name="widget_scan_channel_name">Escaneo desde Widget</string>
+
+    <string name="settings_reminder">Recordatorio diario</string>
+    <string name="reminder_enabled_title">Recordatorio de pulso diario</string>
+    <string name="reminder_enabled_summary">Notificación local offline para medir tu pulso basal</string>
+    <string name="reminder_time_title">Hora del recordatorio</string>
+    <string name="reminder_channel_name">Recordatorio diario de pulso</string>
+    <string name="reminder_channel_desc">Aviso diario para registrar tu ritmo cardíaco en reposo</string>
+    <string name="reminder_notif_title">Hora de medir tu pulso</string>
+    <string name="reminder_notif_body">Toca para abrir Galaxy Pulse y empezar a escanear.</string>
+</resources>

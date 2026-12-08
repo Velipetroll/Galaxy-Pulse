@@ -1,38 +1,368 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/amoled_bg"
+    android:orientation="vertical"
+    android:paddingHorizontal="18dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="10dp"
     tools:context=".fragments.HomeFragment">
 
-    <TextView
-        android:id="@+id/text_heart_rate"
-        android:layout_width="wrap_content"
+    <!-- Top Status Chip + Live Session Timer -->
+    <LinearLayout
+        android:id="@+id/top_status_row"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/text_heart_rate_idle"
-        android:textSize="28sp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/button_measure_heart_rate"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
+        <LinearLayout
+            android:id="@+id/status_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_status_chip_idle"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="11dp"
+            android:paddingVertical="4dp">
+
+            <View
+                android:id="@+id/status_dot"
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_status_dot" />
+
+            <TextView
+                android:id="@+id/text_sensor_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/status_ready"
+                android:textColor="@color/text_secondary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/text_session_timer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_status_chip_idle"
+            android:fontFeatureSettings="tnum"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="00:00"
+            android:textColor="@color/text_secondary"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Concise Sensor Guidance Hint -->
     <TextView
-        android:id="@+id/text_heart_rate_average"
-        android:layout_width="wrap_content"
+        android:id="@+id/text_guidance"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/text_heart_rate"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:layout_marginTop="5dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/hint_idle"
+        android:textColor="@color/text_secondary"
+        android:textSize="11.5sp" />
 
-    <Button
+    <!-- Compact Adaptive Square Halo with Mathematically Dead-Centered BPM -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/pulse_stage"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <me.ecogaming.heartratemonitor.ui.PulseHaloView
+            android:id="@+id/pulse_halo_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/text_heart_rate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.03"
+            android:shadowColor="#66F43F5E"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="10"
+            android:text="@string/text_heart_rate_idle"
+            android:textColor="@color/white"
+            android:textSize="42sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/pulse_halo_view"
+            app:layout_constraintEnd_toEndOf="@+id/pulse_halo_view"
+            app:layout_constraintStart_toStartOf="@+id/pulse_halo_view"
+            app:layout_constraintTop_toTopOf="@+id/pulse_halo_view" />
+
+        <ImageView
+            android:id="@+id/icon_heart"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginBottom="3dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_heart"
+            app:layout_constraintBottom_toTopOf="@+id/text_heart_rate"
+            app:layout_constraintEnd_toEndOf="@+id/pulse_halo_view"
+            app:layout_constraintStart_toStartOf="@+id/pulse_halo_view"
+            app:tint="@color/pulse_crimson" />
+
+        <TextView
+            android:id="@+id/text_bpm_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:letterSpacing="0.16"
+            android:text="@string/text_heart_rate_unit"
+            android:textColor="@color/pulse_rose"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="@+id/pulse_halo_view"
+            app:layout_constraintStart_toStartOf="@+id/pulse_halo_view"
+            app:layout_constraintTop_toBottomOf="@+id/text_heart_rate" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Real Live Optical PPG Waveform Box -->
+    <FrameLayout
+        android:id="@+id/wave_container"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_amoled_wave_box"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="5dp">
+
+        <me.ecogaming.heartratemonitor.ui.PulseWaveView
+            android:id="@+id/pulse_wave_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/text_wave_source"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:letterSpacing="0.08"
+            android:text="@string/wave_tag_ppg"
+            android:textColor="@color/text_muted"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <!-- Precision & Stability Strip (tappable after session to reopen full evaluation) -->
+    <LinearLayout
+        android:id="@+id/precision_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_amoled_card"
+        android:orientation="vertical"
+        android:paddingHorizontal="13dp"
+        android:paddingVertical="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/text_precision_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/precision_idle"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/text_precision_meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFeatureSettings="tnum"
+                android:text="0%"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_precision"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:max="100"
+            android:progress="0"
+            app:indicatorColor="@color/pulse_crimson"
+            app:trackColor="@color/amoled_border"
+            app:trackCornerRadius="4dp"
+            app:trackThickness="4.5dp" />
+    </LinearLayout>
+
+    <!-- 3-Column Compact AMOLED Metrics Row (Avg · Min/Max · Zone) -->
+    <LinearLayout
+        android:id="@+id/stats_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_amoled_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="11dp"
+            android:paddingVertical="9dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/label_session_average"
+                android:textColor="@color/text_secondary"
+                android:textSize="10.5sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="bottom"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/text_heart_rate_average"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:text="@string/text_heart_rate_idle"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:paddingBottom="1dp"
+                    android:text="bpm"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_amoled_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="11dp"
+            android:paddingVertical="9dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/label_min_max"
+                android:textColor="@color/text_secondary"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/text_min_max"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFeatureSettings="tnum"
+                android:maxLines="1"
+                android:text="@string/text_heart_rate_idle"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_amoled_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="11dp"
+            android:paddingVertical="9dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/label_current_zone"
+                android:textColor="@color/text_secondary"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/text_heart_zone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/zone_idle"
+                android:textColor="@color/zone_green"
+                android:textSize="15.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Ergonomic Pill CTA Button (>=48dp, zero-scroll fit on 16:9 S7 Edge) -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/button_measure_heart_rate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
         android:text="@string/button_measure_heart_rate"
-        app:layout_constraintTop_toBottomOf="@id/text_heart_rate"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/pulse_crimson"
+        app:cornerRadius="999dp"
+        app:icon="@drawable/ic_heart"
+        app:iconGravity="textStart"
+        app:iconPadding="10dp"
+        app:iconSize="16dp"
+        app:iconTint="@color/white"
+        app:rippleColor="@color/pulse_rose_soft" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

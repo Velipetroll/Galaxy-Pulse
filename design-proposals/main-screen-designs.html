@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeartRateMonitor — 6 Propuestas de Diseño UI (Pantalla Principal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Exo:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Raleway:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page-bg: #0f1117;
+      --page-surface: #171a23;
+      --page-border: rgba(255, 255, 255, 0.09);
+      --page-text: #f3f5f9;
+      --page-muted: #98a2b3;
+      --accent-ui: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 10%, #192234 0%, #0f1117 48%, #0b0d12 100%);
+      color: var(--page-text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 28px 24px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Gallery Header */
+    .gallery-header {
+      max-width: 1440px;
+      margin: 0 auto 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--page-border);
+    }
+
+    .header-title h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .header-title p {
+      color: var(--page-muted);
+      font-size: 14px;
+      max-width: 680px;
+      line-height: 1.5;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--page-surface);
+      border: 1px solid var(--page-border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--page-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--page-text);
+    }
+
+    .seg-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    /* Grid of 6 designs */
+    .designs-grid {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(340px, 1fr));
+      gap: 32px 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .designs-grid {
+        grid-template-columns: repeat(2, minmax(320px, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .designs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .design-card {
+      background: rgba(23, 26, 35, 0.72);
+      border: 1px solid var(--page-border);
+      border-radius: 24px;
+      padding: 20px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+
+    .design-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .card-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px;
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .card-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      width: 100%;
+      padding: 0 4px;
+      font-size: 12.5px;
+      color: var(--page-muted);
+      line-height: 1.45;
+      min-height: 54px;
+    }
+
+    .swatches {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      font-size: 11.5px;
+      color: var(--page-muted);
+    }
+
+    .swatch-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Realistic Android Phone Frame (Samsung Galaxy S-series proportions) */
+    .phone-frame {
+      width: 332px;
+      height: 688px;
+      border-radius: 42px;
+      padding: 10px;
+      background: linear-gradient(145deg, #2b303c 0%, #14171f 55%, #232833 100%);
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 33px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Android Status Bar */
+    .status-bar {
+      height: 34px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .camera-hole {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #050507;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.08);
+      position: absolute;
+      left: 50%;
+      top: 11px;
+      transform: translateX(-50%);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gesture-bar-wrap {
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gesture-bar {
+      width: 108px;
+      height: 4px;
+      border-radius: 999px;
+      opacity: 0.35;
+    }
+
+    /* Shared pulse animations */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.14); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.09); }
+      70% { transform: scale(1); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.65; }
+      70% { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+
+    @keyframes waveShift {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -120; }
+    }
+
+    .is-measuring .anim-heart {
+      animation: heartbeat 0.85s ease-in-out infinite;
+    }
+
+    .is-measuring .anim-ring {
+      animation: pulseRing 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .is-measuring .anim-ring-delay {
+      animation: pulseRing 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite;
+    }
+
+    .is-measuring .anim-wave {
+      stroke-dasharray: 320 0;
+      animation: none;
+    }
+
+    body:not(.capture-mode) .is-measuring .anim-wave {
+      stroke-dasharray: 240 28;
+      animation: waveShift 2.2s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-measuring .anim-heart,
+      .is-measuring .anim-ring,
+      .is-measuring .anim-ring-delay,
+      .is-measuring .anim-wave {
+        animation: none !important;
+      }
+    }
+
+    /* Common app helpers */
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .cta-btn {
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 120ms ease, filter 150ms ease, background 180ms ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ===================================================================
+       DESIGN 1: CLINICAL PRECISION (Minimalism & Swiss Healthcare Light)
+       =================================================================== */
+    .d1 .phone-screen {
+      background: #ecfeff;
+      color: #164e63;
+      font-family: 'Figtree', 'Noto Sans', sans-serif;
+    }
+
+    .d1 .gesture-bar { background: #164e63; }
+
+    .d1 .app-topbar {
+      padding: 6px 18px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .d1 .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0e3a4a;
+      letter-spacing: -0.02em;
+    }
+
+    .d1 .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #a5f3fc;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0e7490;
+    }
+
+    .d1 .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #059669;
+    }
+
+    .d1 .main-body {
+      flex: 1;
+      padding: 8px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .d1 .hero-card {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 26px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 8px 24px rgba(8, 145, 178, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .d1 .gauge-wrap {
+      width: 176px;
+      height: 176px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .d1 .gauge-svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+
+    .d1 .bpm-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .d1 .bpm-value {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #0f172a;
+    }
+
+    .d1 .bpm-unit {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0891b2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .d1 .sensor-hint {
+      font-size: 12.5px;
+      color: #475569;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .d1 .ecg-strip {
+      width: 100%;
+      height: 36px;
+      background: #f0fdfa;
+      border-radius: 12px;
+      border: 1px solid #ccfbf1;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+    }
+
+    .d1 .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .d1 .metric-box {
+      background: #ffffff;
+      border: 1px solid #cffafe;
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .d1 .metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .d1 .metric-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .d1 .metric-val span {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .d1 .cta-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 16px;
+      background: #0891b2;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(8, 145, 178, 0.28);
+    }
+
+    .d1.is-measuring .cta-btn {
+      background: #dc2626;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
+    }
+
+    .d1 .bottom-nav {
+      height: 60px;
+      background: #ffffff;
+      border-top: 1px solid #cffafe;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .d1 .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .d1 .nav-item.active {
+      color: #0891b2;
+    }
+
+    .d1 .nav-pill {
+      padding: 3px 18px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+    }
+
+    .d1 .nav-item.active .nav-pill {
+      background: #cffafe;
+    }
+
+    /* ===================================================================
+       DESIGN 2: AMOLED PULSE (Pure Black OLED Biometric)
+       =================================================================== */
+    .d2 .phone-screen {
+      background: #000000;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .d2 .gesture-bar { background: #ffffff; }
+
+    .d2 .app-topbar {
+      padding: 6px 18px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .d2 .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .d2 .amoled-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .d2 .main-body {
+      flex: 1;
+      padding: 10px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .d2 .pulse-stage {
+      width: 236px;
+      height: 236px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin-top: 6px;
+    }
+
+    .d2 .halo-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(244, 63, 94, 0.45);
+      box-shadow: 0 0 36px rgba(244, 63, 94, 0.25), inset 0 0 28px rgba(244, 63, 94, 0.18);
+    }
+
+    .d2 .halo-core {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #240911 0%, #0d0507 65%, #000000 100%);
+      border: 1.5px solid rgba(244, 63, 94, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      z-index: 2;
+    }
+
+    .d2 .bpm-value {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-shadow: 0 0 18px rgba(244, 63, 94, 0.45);
+    }
+
+    .d2 .bpm-unit {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #fb7185;
+      text-transform: uppercase;
+    }
+
+    .d2 .wave-box {
+      width: 100%;
+      height: 54px;
+      background: #0d0d10;
+      border: 1px solid #1f1f26;
+      border-radius: 16px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .d2 .stats-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .d2 .stat-pill {
+      background: #121216;
+      border: 1px solid #22222a;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .d2 .stat-label {
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    .d2 .stat-val {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 3px;
+      color: #f9fafb;
+    }
+
+    .d2 .cta-btn {
+      width: 100%;
+      height: 54px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(244, 63, 94, 0.35);
+    }
+
+    .d2.is-measuring .cta-btn {
+      background: #1a1a20;
+      border: 1.5px solid #f43f5e;
+      color: #fda4af;
+      box-shadow: none;
+    }
+
+    .d2 .bottom-nav {
+      height: 58px;
+      background: #000000;
+      border-top: 1px solid #1c1c22;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .d2 .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #71717a;
+    }
+
+    .d2 .nav-item.active {
+      color: #fb7185;
+    }
+
+    /* ===================================================================
+       DESIGN 3: ATHLETIC BENTO (Vibrant & Block-based Sports Dashboard)
+       =================================================================== */
+    .d3 .phone-screen {
+      background: #141922;
+      color: #f8fafc;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .d3 .gesture-bar { background: #f8fafc; }
+
+    .d3 .app-topbar {
+      padding: 6px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .d3 .brand-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .d3 .zone-tag {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .d3 .main-body {
+      flex: 1;
+      padding: 4px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .d3 .bento-hero {
+      background: linear-gradient(155deg, #252f3f 0%, #1c2432 100%);
+      border: 1px solid #334155;
+      border-radius: 22px;
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .d3 .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .d3 .bpm-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 76px;
+      font-weight: 700;
+      line-height: 0.88;
+      color: #ffffff;
+    }
+
+    .d3 .bpm-unit {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #f97316;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .d3 .bars-chart {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: end;
+      gap: 5px;
+      height: 54px;
+      padding-top: 6px;
+    }
+
+    .d3 .bar {
+      background: rgba(249, 115, 22, 0.3);
+      border-radius: 4px 4px 2px 2px;
+    }
+
+    .d3 .bar.hi {
+      background: #f97316;
+    }
+
+    .d3 .zone-meter {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .d3 .zone-seg {
+      height: 6px;
+      border-radius: 3px;
+      opacity: 0.3;
+    }
+
+    .d3 .zone-seg.active {
+      opacity: 1;
+    }
+
+    .d3 .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .d3 .bento-tile {
+      background: #1f2735;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 13px 14px;
+    }
+
+    .d3 .tile-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+    }
+
+    .d3 .tile-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 2px;
+      line-height: 1.05;
+    }
+
+    .d3 .tile-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .d3 .bento-wide {
+      background: #1f2735;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .d3 .cta-btn {
+      margin-top: auto;
+      width: 100%;
+      height: 54px;
+      border-radius: 16px;
+      background: #f97316;
+      color: #0f172a;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .d3.is-measuring .cta-btn {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .d3 .bottom-nav {
+      height: 58px;
+      background: #11161f;
+      border-top: 1px solid #263143;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .d3 .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .d3 .nav-item.active {
+      color: #f97316;
+    }
+
+    /* ===================================================================
+       DESIGN 4: CALM WELLNESS (Soft Organic Lavender & Mindful Green)
+       =================================================================== */
+    .d4 .phone-screen {
+      background: linear-gradient(180deg, #faf5ff 0%, #f5f0ff 55%, #f2fbf7 100%);
+      color: #0f172a;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    .d4 .gesture-bar { background: #4c1d95; }
+
+    .d4 .app-topbar {
+      padding: 8px 20px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .d4 .brand-title {
+      font-family: 'Lora', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #1e1b4b;
+    }
+
+    .d4 .main-body {
+      flex: 1;
+      padding: 6px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .d4 .calm-greeting {
+      text-align: center;
+    }
+
+    .d4 .calm-greeting h3 {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e1b4b;
+    }
+
+    .d4 .calm-greeting p {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    .d4 .aura-stage {
+      width: 224px;
+      height: 224px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .d4 .aura-outer {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.16) 0%, rgba(124, 58, 237, 0.03) 72%);
+    }
+
+    .d4 .aura-mid {
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(167, 139, 250, 0.08) 70%);
+      border: 1px solid rgba(124, 58, 237, 0.18);
+    }
+
+    .d4 .aura-core {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 14px 34px rgba(124, 58, 237, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .d4 .bpm-value {
+      font-family: 'Lora', serif;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1;
+      color: #1e1b4b;
+    }
+
+    .d4 .bpm-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7c3aed;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .d4 .wellness-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #ede9fe;
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.06);
+    }
+
+    .d4 .w-col-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .d4 .w-col-val {
+      font-family: 'Lora', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #1e1b4b;
+      margin-top: 2px;
+    }
+
+    .d4 .w-pill-ok {
+      font-size: 11px;
+      font-weight: 700;
+      color: #047857;
+      background: #d1fae5;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .d4 .cta-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 999px;
+      background: #7c3aed;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.28);
+    }
+
+    .d4.is-measuring .cta-btn {
+      background: #0f172a;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+    }
+
+    .d4 .bottom-nav-wrap {
+      padding: 0 20px 6px;
+    }
+
+    .d4 .bottom-nav {
+      height: 54px;
+      background: #ffffff;
+      border: 1px solid #ede9fe;
+      border-radius: 999px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.08);
+    }
+
+    .d4 .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .d4 .nav-item.active {
+      color: #7c3aed;
+    }
+
+    /* ===================================================================
+       DESIGN 5: BIOGLASS TELEMETRY (HUD / Sci-Fi Glass Dark)
+       =================================================================== */
+    .d5 .phone-screen {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(59, 130, 246, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 18% 72%, rgba(34, 211, 238, 0.16) 0%, transparent 45%),
+        #0b0b10;
+      color: #f8fafc;
+      font-family: 'Exo', sans-serif;
+    }
+
+    .d5 .gesture-bar { background: #38bdf8; }
+
+    .d5 .app-topbar {
+      padding: 6px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .d5 .brand-title {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #e2e8f0;
+    }
+
+    .d5 .hud-badge {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #22d3ee;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .d5 .main-body {
+      flex: 1;
+      padding: 12px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .d5 .glass-dial {
+      background: rgba(30, 30, 38, 0.56);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 22px;
+      padding: 16px 14px 14px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .d5 .reticle-wrap {
+      width: 170px;
+      height: 170px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .d5 .bpm-value {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #f8fafc;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+      line-height: 1;
+    }
+
+    .d5 .bpm-unit {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: #38bdf8;
+      margin-top: 4px;
+    }
+
+    .d5 .scope-grid {
+      width: 100%;
+      height: 54px;
+      border-radius: 12px;
+      background-color: rgba(11, 15, 25, 0.85);
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+    }
+
+    .d5 .telemetry-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .d5 .t-cell {
+      background: rgba(30, 30, 38, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .d5 .t-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 9.5px;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+    }
+
+    .d5 .t-val {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 3px;
+    }
+
+    .d5 .cta-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #2563eb 0%, #0891b2 100%);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #ffffff;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.35);
+    }
+
+    .d5.is-measuring .cta-btn {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.22);
+    }
+
+    .d5 .bottom-nav {
+      height: 58px;
+      background: rgba(15, 17, 26, 0.92);
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .d5 .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #64748b;
+    }
+
+    .d5 .nav-item.active {
+      color: #38bdf8;
+    }
+
+    /* ===================================================================
+       DESIGN 6: SWISS INSTRUMENT (Braun / Dieter Rams Signal Red + Paper)
+       =================================================================== */
+    .d6 .phone-screen {
+      background: #f7f5f0;
+      color: #111318;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .d6 .gesture-bar { background: #111318; }
+
+    .d6 .app-topbar {
+      padding: 8px 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #111318;
+    }
+
+    .d6 .brand-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .d6 .live-dot-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .d6 .signal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #dc2626;
+    }
+
+    .d6 .main-body {
+      flex: 1;
+      padding: 16px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .d6 .swiss-hero {
+      border-bottom: 1.5px solid #111318;
+      padding-bottom: 18px;
+    }
+
+    .d6 .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #52525b;
+      margin-bottom: 8px;
+    }
+
+    .d6 .bpm-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .d6 .bpm-value {
+      font-size: 92px;
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: #111318;
+    }
+
+    .d6 .bpm-meta {
+      text-align: right;
+    }
+
+    .d6 .bpm-unit {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .d6 .bpm-zone {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #52525b;
+      margin-top: 4px;
+    }
+
+    .d6 .tick-scale {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 22px;
+    }
+
+    .d6 .tick {
+      width: 2px;
+      background: #a1a1aa;
+    }
+
+    .d6 .tick.major { height: 20px; background: #111318; }
+    .d6 .tick.minor { height: 10px; }
+    .d6 .tick.active { height: 22px; width: 3px; background: #dc2626; }
+
+    .d6 .swiss-table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1.5px solid #111318;
+    }
+
+    .d6 .swiss-cell {
+      padding: 14px 0;
+    }
+
+    .d6 .swiss-cell:first-child {
+      border-right: 1.5px solid #111318;
+      padding-right: 12px;
+    }
+
+    .d6 .swiss-cell:last-child {
+      padding-left: 14px;
+    }
+
+    .d6 .cell-k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #52525b;
+      text-transform: uppercase;
+    }
+
+    .d6 .cell-v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #111318;
+    }
+
+    .d6 .swiss-note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #3f3f46;
+      padding: 12px 0;
+    }
+
+    .d6 .cta-btn {
+      width: 100%;
+      height: 54px;
+      border-radius: 10px;
+      background: #dc2626;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .d6.is-measuring .cta-btn {
+      background: #111318;
+      color: #ffffff;
+    }
+
+    .d6 .bottom-nav {
+      height: 58px;
+      background: #f7f5f0;
+      border-top: 1.5px solid #111318;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .d6 .nav-item {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #71717a;
+    }
+
+    .d6 .nav-item:first-child {
+      border-right: 1.5px solid #111318;
+    }
+
+    .d6 .nav-item.active {
+      color: #111318;
+      background: #ece8df;
+    }
+
+    /* Single-card screenshot capture mode via ?card=N */
+    body.capture-mode {
+      padding: 18px;
+      background: #0f1117;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    body.capture-mode .gallery-header {
+      display: none;
+    }
+
+    body.capture-mode .designs-grid {
+      display: block;
+      max-width: 400px;
+      margin: 0;
+    }
+
+    body.capture-mode .design-card {
+      display: none;
+    }
+
+    body.capture-mode .design-card.capture-target {
+      display: flex;
+      width: 390px;
+      background: #141821;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body>
+  <header class="gallery-header">
+    <div class="header-title">
+      <h1>HeartRateMonitor — 6 Propuestas UI (Pantalla Principal)</h1>
+      <p>
+        Generadas con <strong>ui-ux-pro-max</strong> para la pantalla principal (<code>HomeFragment</code>) del sensor óptico Samsung.
+        Puedes cambiar el estado global arriba o tocar el botón principal dentro de cualquier teléfono para probar la interacción.
+      </p>
+    </div>
+    <div class="controls-bar">
+      <div class="segmented" role="group" aria-label="Estado de medición global">
+        <button class="seg-btn active" data-global-state="measuring">Midiendo (72 bpm)</button>
+        <button class="seg-btn" data-global-state="idle">En espera (Idle)</button>
+        <button class="seg-btn" data-global-state="saved">Resultado guardado</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="designs-grid" id="designsGrid">
+    <!-- ==================== OPTION 1: CLINICAL PRECISION ==================== -->
+    <section class="design-card d1 is-measuring" data-card="1" data-state="measuring">
+      <div class="card-meta">
+        <div class="card-badge">
+          <span class="card-num">1</span>
+          <span class="card-name">Clinical Precision</span>
+        </div>
+        <span class="card-tag">Médico Claro</span>
+      </div>
+      <p class="card-desc">
+        Minimalismo médico de alta confianza: anillo de precisión, contraste WCAG AAA bajo sol y lectura clara del promedio.
+      </p>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span>23:45</span>
+            <div class="camera-hole"></div>
+            <div class="status-icons">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/></svg>
+              <svg width="18" height="12" viewBox="0 0 24 14" fill="none" aria-hidden="true"><rect x="1" y="2" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="4.5" width="12" height="5" rx="1" fill="currentColor"/><rect x="20" y="5" width="2.5" height="4" rx="1" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="app-topbar">
+            <span class="brand-title">HeartRate</span>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span class="js-sensor-badge">Sensor activo</span>
+            </div>
+            <button class="icon-btn" aria-label="Ajustes" style="color:#164e63;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+
+          <div class="main-body">
+            <div class="hero-card">
+              <div class="gauge-wrap">
+                <svg class="gauge-svg" viewBox="0 0 180 180" aria-hidden="true">
+                  <circle cx="90" cy="90" r="78" fill="none" stroke="#e0f2fe" stroke-width="10" />
+                  <circle cx="90" cy="90" r="78" fill="none" stroke="#0891b2" stroke-width="10" stroke-linecap="round" stroke-dasharray="345 490" />
+                </svg>
+                <div class="bpm-center">
+                  <svg class="anim-heart" width="22" height="22" viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true" style="margin-bottom:4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  <div class="bpm-value tabular js-bpm">72</div>
+                  <div class="bpm-unit">BPM</div>
+                </div>
+              </div>
+
+              <div class="ecg-strip">
+                <svg width="100%" height="26" viewBox="0 0 240 26" fill="none" aria-hidden="true">
+                  <path class="anim-wave" d="M0 14 H36 L44 14 L49 5 L55 23 L61 11 L67 14 H116 L124 14 L129 5 L135 23 L141 11 L147 14 H196 L204 14 L209 5 L215 23 L221 11 L227 14 H240" stroke="#0891b2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <p class="sensor-hint js-hint">Mantén tu dedo inmóvil sobre el sensor trasero</p>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-label">Promedio</div>
+                <div class="metric-val tabular"><span class="js-avg" style="font-size:20px;font-weight:700;color:#0f172a;">71</span> <span>bpm</span></div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Último registro</div>
+                <div class="metric-val tabular">68 <span>bpm</span></div>
+              </div>
+            </div>
+
+            <button class="cta-btn js-toggle-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+              <span class="js-btn-label">Detener medición</span>
+            </button>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navegación">
+            <div class="nav-item active">
+              <div class="nav-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </div>
+              <span>Inicio</span>
+            </div>
+            <div class="nav-item">
+              <div class="nav-pill">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              </div>
+              <span>Historial</span>
+            </div>
+          </nav>
+
+          <div class="gesture-bar-wrap"><div class="gesture-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch-dots">
+          <span class="swatch-dot" style="background:#ECFEFF" title="#ECFEFF"></span>
+          <span class="swatch-dot" style="background:#0891B2" title="#0891B2"></span>
+          <span class="swatch-dot" style="background:#059669" title="#059669"></span>
+          <span class="swatch-dot" style="background:#164E63" title="#164E63"></span>
+        </div>
+        <span>Figtree · Noto Sans</span>
+      </div>
+    </section>
+
+    <!-- ==================== OPTION 2: AMOLED PULSE ==================== -->
+    <section class="design-card d2 is-measuring" data-card="2" data-state="measuring">
+      <div class="card-meta">
+        <div class="card-badge">
+          <span class="card-num">2</span>
+          <span class="card-name">AMOLED Pulse</span>
+        </div>
+        <span class="card-tag">OLED Negro Puro</span>
+      </div>
+      <p class="card-desc">
+        Diseñada para pantallas Samsung AMOLED: fondo <code>#000000</code>, halo cardíaco carmesí y mínimo consumo energético.
+      </p>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span>23:45</span>
+            <div class="camera-hole"></div>
+            <div class="status-icons">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/></svg>
+              <svg width="18" height="12" viewBox="0 0 24 14" fill="none" aria-hidden="true"><rect x="1" y="2" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="4.5" width="12" height="5" rx="1" fill="currentColor"/><rect x="20" y="5" width="2.5" height="4" rx="1" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="app-topbar">
+            <span class="brand-title">Pulse</span>
+            <span class="amoled-chip">
+              <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
+              <span class="js-sensor-badge">Señal estable</span>
+            </span>
+            <button class="icon-btn" aria-label="Opciones" style="color:#a1a1aa;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+            </button>
+          </div>
+
+          <div class="main-body">
+            <div class="pulse-stage">
+              <div class="halo-ring anim-ring"></div>
+              <div class="halo-ring anim-ring-delay"></div>
+              <div class="halo-core">
+                <svg class="anim-heart" width="24" height="24" viewBox="0 0 24 24" fill="#f43f5e" aria-hidden="true" style="margin-bottom:4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <div class="bpm-value tabular js-bpm">72</div>
+                <div class="bpm-unit">BPM</div>
+              </div>
+            </div>
+
+            <div class="wave-box">
+              <svg width="100%" height="36" viewBox="0 0 260 36" fill="none" aria-hidden="true">
+                <path class="anim-wave" d="M0 20 H34 L42 20 L48 6 L55 31 L62 15 L69 20 H114 L122 20 L128 6 L135 31 L142 15 L149 20 H194 L202 20 L208 6 L215 31 L222 15 L229 20 H260" stroke="#f43f5e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div class="stats-strip">
+              <div class="stat-pill">
+                <div class="stat-label">Promedio sesión</div>
+                <div class="stat-val tabular"><span class="js-avg">71</span> <span style="font-size:12px;color:#9ca3af;">bpm</span></div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-label">Zona actual</div>
+                <div class="stat-val" style="color:#4ade80;font-size:16px;padding-top:3px;">Reposo</div>
+              </div>
+            </div>
+
+            <button class="cta-btn js-toggle-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>
+              <span class="js-btn-label">Detener medición</span>
+            </button>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navegación">
+            <div class="nav-item active">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>Inicio</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              <span>Historial</span>
+            </div>
+          </nav>
+
+          <div class="gesture-bar-wrap"><div class="gesture-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch-dots">
+          <span class="swatch-dot" style="background:#000000" title="#000000"></span>
+          <span class="swatch-dot" style="background:#121216" title="#121216"></span>
+          <span class="swatch-dot" style="background:#F43F5E" title="#F43F5E"></span>
+          <span class="swatch-dot" style="background:#4ADE80" title="#4ADE80"></span>
+        </div>
+        <span>Plus Jakarta Sans</span>
+      </div>
+    </section>
+
+    <!-- ==================== OPTION 3: ATHLETIC BENTO ==================== -->
+    <section class="design-card d3 is-measuring" data-card="3" data-state="measuring">
+      <div class="card-meta">
+        <div class="card-badge">
+          <span class="card-num">3</span>
+          <span class="card-name">Athletic Bento</span>
+        </div>
+        <span class="card-tag">Deportivo / Bento</span>
+      </div>
+      <p class="card-desc">
+        Tarjetas Bento de alta densidad informativa: barras de pulsaciones recientes, barra de zonas cardíacas y rango mín/máx.
+      </p>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span>23:45</span>
+            <div class="camera-hole"></div>
+            <div class="status-icons">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/></svg>
+              <svg width="18" height="12" viewBox="0 0 24 14" fill="none" aria-hidden="true"><rect x="1" y="2" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="4.5" width="12" height="5" rx="1" fill="currentColor"/><rect x="20" y="5" width="2.5" height="4" rx="1" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="app-topbar">
+            <span class="brand-title">HR Monitor</span>
+            <span class="zone-tag js-sensor-badge">ZONA 1 · REPOSO</span>
+          </div>
+
+          <div class="main-body">
+            <div class="bento-hero">
+              <div class="hero-top">
+                <div>
+                  <div class="bpm-value tabular js-bpm">72</div>
+                  <div class="bpm-unit">Latidos / min</div>
+                </div>
+                <svg class="anim-heart" width="32" height="32" viewBox="0 0 24 24" fill="#f97316" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </div>
+
+              <div class="bars-chart" aria-hidden="true">
+                <div class="bar" style="height:44%"></div>
+                <div class="bar" style="height:52%"></div>
+                <div class="bar" style="height:48%"></div>
+                <div class="bar" style="height:60%"></div>
+                <div class="bar" style="height:56%"></div>
+                <div class="bar" style="height:65%"></div>
+                <div class="bar" style="height:58%"></div>
+                <div class="bar" style="height:68%"></div>
+                <div class="bar" style="height:62%"></div>
+                <div class="bar" style="height:72%"></div>
+                <div class="bar hi" style="height:78%"></div>
+                <div class="bar hi" style="height:74%"></div>
+              </div>
+
+              <div class="zone-meter" aria-hidden="true">
+                <div class="zone-seg active" style="background:#22c55e"></div>
+                <div class="zone-seg" style="background:#84cc16"></div>
+                <div class="zone-seg" style="background:#eab308"></div>
+                <div class="zone-seg" style="background:#f97316"></div>
+                <div class="zone-seg" style="background:#ef4444"></div>
+              </div>
+            </div>
+
+            <div class="bento-grid">
+              <div class="bento-tile">
+                <div class="tile-label">Promedio</div>
+                <div class="tile-num tabular"><span class="js-avg">71</span> <span style="font-size:16px;color:#94a3b8;">BPM</span></div>
+                <div class="tile-sub">Sesión actual</div>
+              </div>
+              <div class="bento-tile">
+                <div class="tile-label">Rango</div>
+                <div class="tile-num tabular">66–76</div>
+                <div class="tile-sub">Mín / Máx</div>
+              </div>
+            </div>
+
+            <div class="bento-wide">
+              <span class="js-hint">Sensor óptico Samsung · Guardado auto.</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+
+            <button class="cta-btn js-toggle-btn">
+              <span class="js-btn-label">DETENER MEDICIÓN</span>
+            </button>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navegación">
+            <div class="nav-item active">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>Inicio</span>
+            </div>
+            <div class="nav-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              <span>Historial</span>
+            </div>
+          </nav>
+
+          <div class="gesture-bar-wrap"><div class="gesture-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch-dots">
+          <span class="swatch-dot" style="background:#141922" title="#141922"></span>
+          <span class="swatch-dot" style="background:#313742" title="#313742"></span>
+          <span class="swatch-dot" style="background:#F97316" title="#F97316"></span>
+          <span class="swatch-dot" style="background:#22C55E" title="#22C55E"></span>
+        </div>
+        <span>Barlow Condensed · Barlow</span>
+      </div>
+    </section>
+
+    <!-- ==================== OPTION 4: CALM WELLNESS ==================== -->
+    <section class="design-card d4 is-measuring" data-card="4" data-state="measuring">
+      <div class="card-meta">
+        <div class="card-badge">
+          <span class="card-num">4</span>
+          <span class="card-name">Calm Wellness</span>
+        </div>
+        <span class="card-tag">Bienestar Orgánico</span>
+      </div>
+      <p class="card-desc">
+        Estética serena y cálida con aura respiratoria, tipografía editorial <code>Lora</code> y barra inferior flotante tipo píldora.
+      </p>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span>23:45</span>
+            <div class="camera-hole"></div>
+            <div class="status-icons">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/></svg>
+              <svg width="18" height="12" viewBox="0 0 24 14" fill="none" aria-hidden="true"><rect x="1" y="2" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="4.5" width="12" height="5" rx="1" fill="currentColor"/><rect x="20" y="5" width="2.5" height="4" rx="1" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="app-topbar">
+            <span class="brand-title">Serene Pulse</span>
+            <button class="icon-btn" aria-label="Ajustes" style="color:#4c1d95;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+            </button>
+          </div>
+
+          <div class="main-body">
+            <div class="calm-greeting">
+              <h3 class="js-sensor-badge">Ritmo en calma</h3>
+              <p class="js-hint">Respira suave mientras el sensor lee tu pulso</p>
+            </div>
+
+            <div class="aura-stage">
+              <div class="aura-outer anim-ring"></div>
+              <div class="aura-mid anim-ring-delay"></div>
+              <div class="aura-core">
+                <svg class="anim-heart" width="20" height="20" viewBox="0 0 24 24" fill="#7c3aed" aria-hidden="true" style="margin-bottom:4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <div class="bpm-value tabular js-bpm">72</div>
+                <div class="bpm-unit">bpm</div>
+              </div>
+            </div>
+
+            <div class="wellness-card">
+              <div>
+                <div class="w-col-label">Promedio de sesión</div>
+                <div class="w-col-val tabular"><span class="js-avg">71</span> bpm</div>
+              </div>
+              <span class="w-pill-ok">Saludable</span>
+            </div>
+
+            <button class="cta-btn js-toggle-btn">
+              <span class="js-btn-label">Finalizar lectura</span>
+            </button>
+          </div>
+
+          <div class="bottom-nav-wrap">
+            <nav class="bottom-nav" aria-label="Navegación">
+              <div class="nav-item active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>Inicio</span>
+              </div>
+              <div class="nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                <span>Historial</span>
+              </div>
+            </nav>
+          </div>
+
+          <div class="gesture-bar-wrap"><div class="gesture-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch-dots">
+          <span class="swatch-dot" style="background:#FAF5FF" title="#FAF5FF"></span>
+          <span class="swatch-dot" style="background:#7C3AED" title="#7C3AED"></span>
+          <span class="swatch-dot" style="background:#059669" title="#059669"></span>
+          <span class="swatch-dot" style="background:#1E1B4B" title="#1E1B4B"></span>
+        </div>
+        <span>Lora · Raleway</span>
+      </div>
+    </section>
+
+    <!-- ==================== OPTION 5: BIOGLASS TELEMETRY ==================== -->
+    <section class="design-card d5 is-measuring" data-card="5" data-state="measuring">
+      <div class="card-meta">
+        <div class="card-badge">
+          <span class="card-num">5</span>
+          <span class="card-name">BioGlass Telemetry</span>
+        </div>
+        <span class="card-tag">HUD / Glass Oscuro</span>
+      </div>
+      <p class="card-desc">
+        Telemetría biométrica futurista con cristal translúcido, retícula de precisión, osciloscopio ECG y datos monoespaciados.
+      </p>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span>23:45</span>
+            <div class="camera-hole"></div>
+            <div class="status-icons">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/></svg>
+              <svg width="18" height="12" viewBox="0 0 24 14" fill="none" aria-hidden="true"><rect x="1" y="2" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="4.5" width="12" height="5" rx="1" fill="currentColor"/><rect x="20" y="5" width="2.5" height="4" rx="1" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="app-topbar">
+            <span class="brand-title">BIO // HRM-01</span>
+            <span class="hud-badge js-sensor-badge">LIVE LOCK</span>
+          </div>
+
+          <div class="main-body">
+            <div class="glass-dial">
+              <div class="reticle-wrap">
+                <svg width="170" height="170" viewBox="0 0 170 170" style="position:absolute;inset:0;" aria-hidden="true">
+                  <circle cx="85" cy="85" r="78" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" stroke-dasharray="4 6" />
+                  <circle cx="85" cy="85" r="68" fill="none" stroke="rgba(56,189,248,0.55)" stroke-width="2" stroke-dasharray="140 60 40 60" />
+                  <line x1="85" y1="2" x2="85" y2="12" stroke="#38bdf8" stroke-width="2" />
+                  <line x1="85" y1="158" x2="85" y2="168" stroke="#38bdf8" stroke-width="2" />
+                  <line x1="2" y1="85" x2="12" y2="85" stroke="#38bdf8" stroke-width="2" />
+                  <line x1="158" y1="85" x2="168" y2="85" stroke="#38bdf8" stroke-width="2" />
+                </svg>
+                <div style="text-align:center;z-index:1;">
+                  <div class="bpm-value tabular js-bpm">72</div>
+                  <div class="bpm-unit">BPM // PPG</div>
+                </div>
+              </div>
+
+              <div class="scope-grid">
+                <svg width="100%" height="36" viewBox="0 0 240 36" fill="none" aria-hidden="true">
+                  <path class="anim-wave" d="M0 19 H28 L35 19 L40 5 L47 32 L53 14 L60 19 H104 L111 19 L116 5 L123 32 L129 14 L136 19 H180 L187 19 L192 5 L199 32 L205 14 L212 19 H240" stroke="#22d3ee" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="telemetry-row">
+              <div class="t-cell">
+                <div class="t-label">AVG</div>
+                <div class="t-val tabular js-avg">71</div>
+              </div>
+              <div class="t-cell">
+                <div class="t-label">SAMPLES</div>
+                <div class="t-val tabular">14</div>
+              </div>
+              <div class="t-cell">
+                <div class="t-label">SENSOR</div>
+                <div class="t-val" style="color:#22d3ee;">OK</div>
+              </div>
+            </div>
+
+            <button class="cta-btn js-toggle-btn">
+              <span class="js-btn-label">STOP SCAN</span>
+            </button>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navegación">
+            <div class="nav-item active">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>MONITOR</span>
+            </div>
+            <div class="nav-item">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg>
+              <span>LOGS</span>
+            </div>
+          </nav>
+
+          <div class="gesture-bar-wrap"><div class="gesture-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch-dots">
+          <span class="swatch-dot" style="background:#0B0B10" title="#0B0B10"></span>
+          <span class="swatch-dot" style="background:#1E1E26" title="#1E1E26"></span>
+          <span class="swatch-dot" style="background:#3B82F6" title="#3B82F6"></span>
+          <span class="swatch-dot" style="background:#22D3EE" title="#22D3EE"></span>
+        </div>
+        <span>Exo · Roboto Mono</span>
+      </div>
+    </section>
+
+    <!-- ==================== OPTION 6: SWISS INSTRUMENT ==================== -->
+    <section class="design-card d6 is-measuring" data-card="6" data-state="measuring">
+      <div class="card-meta">
+        <div class="card-badge">
+          <span class="card-num">6</span>
+          <span class="card-name">Swiss Instrument</span>
+        </div>
+        <span class="card-tag">Diseño Industrial Suizo</span>
+      </div>
+      <p class="card-desc">
+        Inspiración Braun / diseño suizo: retícula arquitectónica, número gigante de alto impacto y rojo señal sobre papel cálido.
+      </p>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span>23:45</span>
+            <div class="camera-hole"></div>
+            <div class="status-icons">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/></svg>
+              <svg width="18" height="12" viewBox="0 0 24 14" fill="none" aria-hidden="true"><rect x="1" y="2" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="4.5" width="12" height="5" rx="1" fill="currentColor"/><rect x="20" y="5" width="2.5" height="4" rx="1" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="app-topbar">
+            <span class="brand-title">HRM / 01</span>
+            <span class="live-dot-wrap">
+              <span class="signal-dot anim-heart"></span>
+              <span class="js-sensor-badge">ACTIVE</span>
+            </span>
+          </div>
+
+          <div class="main-body">
+            <div class="swiss-hero">
+              <div class="kicker">OPTICAL PULSE SENSOR</div>
+              <div class="bpm-row">
+                <div class="bpm-value tabular js-bpm">72</div>
+                <div class="bpm-meta">
+                  <div class="bpm-unit">BPM</div>
+                  <div class="bpm-zone">NORMAL</div>
+                </div>
+              </div>
+
+              <div class="tick-scale" aria-hidden="true">
+                <div class="tick major"></div><div class="tick minor"></div><div class="tick minor"></div><div class="tick minor"></div>
+                <div class="tick major"></div><div class="tick minor"></div><div class="tick active"></div><div class="tick minor"></div>
+                <div class="tick major"></div><div class="tick minor"></div><div class="tick minor"></div><div class="tick minor"></div>
+                <div class="tick major"></div><div class="tick minor"></div><div class="tick minor"></div><div class="tick minor"></div>
+                <div class="tick major"></div>
+              </div>
+            </div>
+
+            <div class="swiss-table">
+              <div class="swiss-cell">
+                <div class="cell-k">AVERAGE</div>
+                <div class="cell-v tabular"><span class="js-avg">71</span> <span style="font-size:12px;">BPM</span></div>
+              </div>
+              <div class="swiss-cell">
+                <div class="cell-k">LAST SAVED</div>
+                <div class="cell-v tabular">68 <span style="font-size:12px;">BPM</span></div>
+              </div>
+            </div>
+
+            <p class="swiss-note js-hint">
+              Coloca la yema del dedo sobre el sensor trasero sin presionar en exceso. La lectura se guarda automáticamente al detener.
+            </p>
+
+            <button class="cta-btn js-toggle-btn">
+              <span class="js-btn-label">STOP MEASURING</span>
+            </button>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navegación">
+            <div class="nav-item active">
+              <span>HOME</span>
+            </div>
+            <div class="nav-item">
+              <span>HISTORY</span>
+            </div>
+          </nav>
+
+          <div class="gesture-bar-wrap"><div class="gesture-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch-dots">
+          <span class="swatch-dot" style="background:#F7F5F0" title="#F7F5F0"></span>
+          <span class="swatch-dot" style="background:#111318" title="#111318"></span>
+          <span class="swatch-dot" style="background:#DC2626" title="#DC2626"></span>
+          <span class="swatch-dot" style="background:#ECE8DF" title="#ECE8DF"></span>
+        </div>
+        <span>Space Grotesk · JetBrains Mono</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STATE_COPY = {
+      1: {
+        measuring: { bpm: '72', avg: '71', badge: 'Sensor activo', hint: 'Mantén tu dedo inmóvil sobre el sensor trasero', btn: 'Detener medición' },
+        idle:      { bpm: '--', avg: '--', badge: 'Sensor listo', hint: 'Presiona el botón y coloca tu dedo en el sensor', btn: 'Iniciar medición' },
+        saved:     { bpm: '71', avg: '71', badge: 'Guardado', hint: 'Promedio de 71 bpm guardado en tu historial', btn: 'Nueva medición' }
+      },
+      2: {
+        measuring: { bpm: '72', avg: '71', badge: 'Señal estable', hint: '', btn: 'Detener medición' },
+        idle:      { bpm: '--', avg: '--', badge: 'En espera', hint: '', btn: 'Medir pulso' },
+        saved:     { bpm: '71', avg: '71', badge: 'Guardado ✓', hint: '', btn: 'Medir de nuevo' }
+      },
+      3: {
+        measuring: { bpm: '72', avg: '71', badge: 'ZONA 1 · REPOSO', hint: 'Sensor óptico Samsung · Guardado auto.', btn: 'DETENER MEDICIÓN' },
+        idle:      { bpm: '--', avg: '--', badge: 'LISTO PARA MEDIR', hint: 'Coloca el dedo en el sensor trasero', btn: 'MEDIR PULSO' },
+        saved:     { bpm: '71', avg: '71', badge: 'REGISTRO GUARDADO', hint: 'Guardado en historial local · Hoy 23:45', btn: 'NUEVA LECTURA' }
+      },
+      4: {
+        measuring: { bpm: '72', avg: '71', badge: 'Ritmo en calma', hint: 'Respira suave mientras el sensor lee tu pulso', btn: 'Finalizar lectura' },
+        idle:      { bpm: '--', avg: '--', badge: 'Tómate un momento', hint: 'Apoya tu dedo suavemente sobre el sensor trasero', btn: 'Comenzar lectura' },
+        saved:     { bpm: '71', avg: '71', badge: 'Lectura guardada', hint: 'Tu promedio de 71 bpm quedó registrado', btn: 'Medir otra vez' }
+      },
+      5: {
+        measuring: { bpm: '72', avg: '71', badge: 'LIVE LOCK', hint: '', btn: 'STOP SCAN' },
+        idle:      { bpm: '--', avg: '--', badge: 'STANDBY', hint: '', btn: 'START SCAN' },
+        saved:     { bpm: '71', avg: '71', badge: 'SAVED OK', hint: '', btn: 'NEW SCAN' }
+      },
+      6: {
+        measuring: { bpm: '72', avg: '71', badge: 'ACTIVE', hint: 'Coloca la yema del dedo sobre el sensor trasero sin presionar en exceso. La lectura se guarda automáticamente al detener.', btn: 'STOP MEASURING' },
+        idle:      { bpm: '--', avg: '--', badge: 'READY', hint: 'Presiona MEASURE para activar el sensor óptico de ritmo cardíaco.', btn: 'MEASURE' },
+        saved:     { bpm: '71', avg: '71', badge: 'SAVED', hint: 'Medición completada. Promedio de 71 BPM almacenado en el historial local.', btn: 'MEASURE AGAIN' }
+      }
+    };
+
+    function applyCardState(card, state) {
+      const id = card.dataset.card;
+      const copy = STATE_COPY[id][state];
+      card.dataset.state = state;
+      card.classList.toggle('is-measuring', state === 'measuring');
+      const bpmEl = card.querySelector('.js-bpm');
+      const avgEl = card.querySelector('.js-avg');
+      const badgeEl = card.querySelector('.js-sensor-badge');
+      const hintEl = card.querySelector('.js-hint');
+      const btnEl = card.querySelector('.js-btn-label');
+      if (bpmEl) bpmEl.textContent = copy.bpm;
+      if (avgEl) avgEl.textContent = copy.avg;
+      if (badgeEl) badgeEl.textContent = copy.badge;
+      if (hintEl && copy.hint) hintEl.textContent = copy.hint;
+      if (btnEl) btnEl.textContent = copy.btn;
+    }
+
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const st = btn.dataset.globalState;
+        document.querySelectorAll('.design-card').forEach(card => applyCardState(card, st));
+      });
+    });
+
+    document.querySelectorAll('.js-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.design-card');
+        const next = card.dataset.state === 'measuring' ? 'saved' : 'measuring';
+        applyCardState(card, next);
+      });
+    });
+
+    // Optional URL param for single-card capture: ?card=1..6&state=measuring|idle|saved
+    const params = new URLSearchParams(window.location.search);
+    const captureCard = params.get('card');
+    const initState = params.get('state');
+    if (initState && ['measuring', 'idle', 'saved'].includes(initState)) {
+      document.querySelectorAll('.design-card').forEach(card => applyCardState(card, initState));
+    }
+    if (captureCard) {
+      document.body.classList.add('capture-mode');
+      const target = document.querySelector(`.design-card[data-card="${captureCard}"]`);
+      if (target) target.classList.add('capture-target');
+    } else {
+      // Subtle realistic BPM fluctuation in interactive mode
+      const seq = [72, 73, 71, 72, 74, 72, 70, 72];
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % seq.length;
+        const val = seq[idx];
+        document.querySelectorAll('.design-card[data-state="measuring"] .js-bpm').forEach(el => {
+          el.textContent = String(val);
+        });
+      }, 1400);
+    }
+  </script>
+</body>
+</html>

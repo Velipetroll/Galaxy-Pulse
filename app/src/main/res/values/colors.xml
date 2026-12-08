@@ -1,10 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- Legacy colors kept for compatibility -->
+    <color name="purple_200">#FFFB7185</color>
+    <color name="purple_500">#FFF43F5E</color>
+    <color name="purple_700">#FFE11D48</color>
+    <color name="teal_200">#FF4ADE80</color>
+    <color name="teal_700">#FF22C55E</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- AMOLED Pulse Design System Tokens -->
+    <color name="amoled_bg">#FF000000</color>
+    <color name="amoled_surface">#FF121216</color>
+    <color name="amoled_surface_elevated">#FF1A1A20</color>
+    <color name="amoled_wave_bg">#FF0D0D10</color>
+    <color name="amoled_border">#FF22222A</color>
+    <color name="amoled_divider">#FF1C1C22</color>
+
+    <color name="pulse_crimson">#FFF43F5E</color>
+    <color name="pulse_crimson_dark">#FFE11D48</color>
+    <color name="pulse_rose">#FFFB7185</color>
+    <color name="pulse_rose_soft">#FFFDA4AF</color>
+    <color name="pulse_rose_indicator">#26F43F5E</color>
+
+    <color name="zone_green">#FF4ADE80</color>
+    <color name="zone_green_bg">#2422C55E</color>
+    <color name="zone_green_border">#5922C55E</color>
+    <color name="zone_amber">#FFFBBF24</color>
+    <color name="zone_orange">#FFFB923C</color>
+
+    <color name="text_primary">#FFF9FAFB</color>
+    <color name="text_secondary">#FF9CA3AF</color>
+    <color name="text_muted">#FF71717A</color>
 </resources>

@@ -4,13 +4,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/amoled_bg"
     android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/bottom_navigation_view"
+        android:background="@color/amoled_bg"
+        app:layout_constraintBottom_toTopOf="@+id/bottom_nav_divider"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -18,12 +20,18 @@
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fitsSystemWindows="true">
+            android:background="@color/amoled_bg"
+            android:fitsSystemWindows="true"
+            app:elevation="0dp">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize" />
+                android:layout_height="48dp"
+                android:minHeight="48dp"
+                android:background="@color/amoled_bg"
+                app:titleTextColor="@color/text_primary"
+                app:navigationIconTint="@color/text_primary" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
@@ -31,18 +39,31 @@
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-    <!--style="@style/Widget.Material3.BottomNavigationView"-->
-    <!--app:itemRippleColor="@null"-->
-    <!--app:labelVisibilityMode="labeled"-->
-    <!--app:itemTextAppearanceInactive="@style/TextAppearance.Material3.BodySmall"-->
+    <View
+        android:id="@+id/bottom_nav_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/amoled_divider"
+        app:layout_constraintBottom_toTopOf="@+id/bottom_navigation_view"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation_view"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="64dp"
+        android:minHeight="64dp"
+        android:background="@color/amoled_bg"
+        android:fitsSystemWindows="true"
+        app:elevation="0dp"
+        app:itemPaddingTop="6dp"
+        app:itemPaddingBottom="6dp"
+        app:itemIconTint="@color/selector_bottom_nav_amoled"
+        app:itemTextColor="@color/selector_bottom_nav_amoled"
+        app:itemActiveIndicatorStyle="@style/Widget.HeartRateMonitor.BottomNavIndicator"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/bottom_nav_menu"
-        android:fitsSystemWindows="true" />
+        app:menu="@menu/bottom_nav_menu" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

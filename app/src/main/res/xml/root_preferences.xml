@@ -1,22 +1,43 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <PreferenceCategory
-        app:key="appearance_category"
-        app:title="@string/settings_appearance">
+        app:key="measurement_category"
+        app:title="@string/settings_measurement">
 
-        <ListPreference
-            app:defaultValue="system"
-            app:entries="@array/theme_entries"
-            app:entryValues="@array/theme_values"
-            app:key="theme"
-            app:title="@string/settings_theme"
-            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_auto_stop"
+            app:summary="@string/auto_stop_summary"
+            app:title="@string/auto_stop_title" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_keep_screen_on"
+            app:summary="@string/keep_screen_on_summary"
+            app:title="@string/keep_screen_on_title" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_beat_haptics"
+            app:summary="@string/beat_haptics_summary"
+            app:title="@string/beat_haptics_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="reminder_category"
+        app:title="@string/settings_reminder">
 
         <SwitchPreferenceCompat
             app:defaultValue="false"
-            app:key="pref_amoled_theme"
-            app:summary="@string/amoled_theme_summary"
-            app:title="@string/amoled_theme" />
+            app:key="pref_reminder_enabled"
+            app:summary="@string/reminder_enabled_summary"
+            app:title="@string/reminder_enabled_title" />
+
+        <Preference
+            app:dependency="pref_reminder_enabled"
+            app:key="pref_reminder_time"
+            app:title="@string/reminder_time_title" />
 
     </PreferenceCategory>
 
@@ -25,9 +46,22 @@
         app:title="@string/settings_history">
 
         <SwitchPreferenceCompat
-            app:defaultValue="false"
+            app:defaultValue="true"
             app:key="pref_save_history"
+            app:summary="@string/save_history_summary"
             app:title="@string/save_history" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="appearance_category"
+        app:title="@string/settings_appearance">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="pref_amoled_theme"
+            app:summary="@string/amoled_theme_summary"
+            app:title="@string/amoled_theme" />
 
     </PreferenceCategory>
 

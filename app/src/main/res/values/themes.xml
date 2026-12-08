@@ -1,24 +1,44 @@
 <resources>
-    <!-- Base application theme. -->
-    <style name="Base.Theme.HeartRateMonitor" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/purple_500</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
+    <!-- AMOLED Pulse Native Theme -->
+    <style name="Base.Theme.HeartRateMonitor" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/pulse_crimson</item>
+        <item name="colorPrimaryVariant">@color/pulse_crimson_dark</item>
         <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/pulse_rose_indicator</item>
+        <item name="colorOnPrimaryContainer">@color/pulse_rose_soft</item>
 
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_700</item>
+        <item name="colorSecondary">@color/pulse_rose</item>
         <item name="colorOnSecondary">@color/black</item>
+        <item name="colorSecondaryContainer">@color/pulse_rose_indicator</item>
+        <item name="colorOnSecondaryContainer">@color/pulse_rose</item>
 
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <item name="android:colorBackground">@color/amoled_bg</item>
+        <item name="colorSurface">@color/amoled_bg</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/amoled_surface</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/amoled_border</item>
 
-        <!-- Extra -->
-        <item name="alertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
-        <item name="dialogCornerRadius">28dp</item>
+        <item name="android:windowBackground">@color/amoled_bg</item>
+        <item name="android:statusBarColor">@color/amoled_bg</item>
+        <item name="android:navigationBarColor">@color/amoled_bg</item>
+
+        <item name="alertDialogTheme">@style/ThemeOverlay.HeartRateMonitor.AlertDialog</item>
+        <item name="dialogCornerRadius">24dp</item>
         <item name="preferenceTheme">@style/ThemeOverlay.HeartRateMonitor.Preference</item>
     </style>
 
     <style name="Theme.HeartRateMonitor" parent="Base.Theme.HeartRateMonitor" />
+
+    <style name="Theme.HeartRateMonitorAMOLED" parent="Base.Theme.HeartRateMonitor">
+        <item name="android:colorBackground">@color/amoled_bg</item>
+        <item name="colorSurface">@color/amoled_bg</item>
+        <item name="android:windowBackground">@color/amoled_bg</item>
+    </style>
+
+    <style name="ThemeOverlay.HeartRateMonitor.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/amoled_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorPrimary">@color/pulse_crimson</item>
+    </style>
 </resources>

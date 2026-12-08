@@ -4,14 +4,22 @@ import android.annotation.SuppressLint
 import java.text.SimpleDateFormat
 import java.util.Date
 
-class HeartRateHistoryEntry(val dateTime: Date, val heartRateValue: Int) {
+class HeartRateHistoryEntry(
+    val dateTime: Date,
+    val heartRateValue: Int,
+    val id: Long = -1L
+) {
 
     companion object {
         @SuppressLint("SimpleDateFormat")
-        fun createWithString(dateTimeString: String, heartRateValue: Int): HeartRateHistoryEntry {
+        fun createWithString(
+            dateTimeString: String,
+            heartRateValue: Int,
+            id: Long = -1L
+        ): HeartRateHistoryEntry {
             val format = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
             val date: Date = format.parse(dateTimeString) as Date
-            return HeartRateHistoryEntry(date, heartRateValue)
+            return HeartRateHistoryEntry(date, heartRateValue, id)
         }
     }
 

@@ -1,14 +1,118 @@
 <resources>
-    <string name="app_name" translatable="false">HeartRateMonitor</string>
+    <string name="app_name" translatable="false">Galaxy Pulse</string>
     <string name="about_view">About</string>
     <string name="settings_view">Settings</string>
     <string name="home_view">Home</string>
     <string name="history_view">History</string>
 
-    <string name="text_heart_rate_idle">Press button to start measuring</string>
-    <string name="text_heart_rate" translatable="false">%1$s bpm</string>
-    <string name="text_heart_rate_average">Average: %1$s bpm</string>
-    <string name="button_measure_heart_rate">Measure</string>
+    <string name="text_heart_rate_idle">--</string>
+    <string name="text_heart_rate" translatable="false">%1$s</string>
+    <string name="text_heart_rate_unit" translatable="false">BPM</string>
+    <string name="text_heart_rate_average">%1$s</string>
+    <string name="label_session_average">Average</string>
+    <string name="label_min_max">Min / Max</string>
+    <string name="label_current_zone">Zone</string>
+    <string name="format_min_max" translatable="false">%1$d–%2$d</string>
+    <string name="status_ready">Sensor ready</string>
+    <string name="status_measuring">Measuring...</string>
+    <string name="status_place_finger">Place finger</string>
+    <string name="status_no_contact">No contact</string>
+    <string name="status_calibrating">Calibrating...</string>
+    <string name="status_calibrating_countdown">Calibrating · %1$ds</string>
+    <string name="status_good_signal">Good signal</string>
+    <string name="status_high_precision">High precision</string>
+    <string name="status_locked">Stable reading</string>
+    <string name="status_stable">Stable signal</string>
+    <string name="status_saved">Saved to history</string>
+    <string name="status_no_sensor">No heart sensor</string>
+
+    <string name="hint_idle">Rest your fingertip lightly over the rear sensor</string>
+    <string name="hint_place_finger">Cover the rear sensor gently without pressing hard</string>
+    <string name="hint_hold_still">Hold still — filtering initial contact noise...</string>
+    <string name="hint_stabilizing">Keep steady to reach optimal precision</string>
+    <string name="hint_stable_ready">High-precision lock reached — safe to stop &amp; save</string>
+    <string name="hint_saved_summary">Filtered avg %1$d bpm saved (%2$d clean samples)</string>
+    <string name="hint_no_sensor">No integrated optical heart rate sensor detected</string>
+
+    <string name="precision_idle">Signal precision · Waiting</string>
+    <string name="precision_waiting_contact">Waiting for finger contact...</string>
+    <string name="precision_calibrating">Calibrating optical sensor...</string>
+    <string name="precision_calibrating_countdown">Calibrating sensor · %1$ds left</string>
+    <string name="precision_auto_capturing">Capturing final reading · %1$ds</string>
+    <string name="precision_sampling">Precision · %1$d samples · ±%2$d bpm</string>
+    <string name="precision_locked">Stable lock · %1$d samples · ±%2$d bpm</string>
+    <string name="precision_completed">Saved · %1$d filtered samples · ±%2$d bpm</string>
+    <string name="wave_tag_sensor">REAL BEATS</string>
+    <string name="wave_tag_ppg">REAL PPG</string>
+    <string name="wave_tag_bpm">LIVE BPM</string>
+    <string name="eval_tap_review">Tap to view analysis</string>
+
+    <string name="eval_section_factors">Analysis breakdown</string>
+    <string name="eval_badge_optimal">OPTIMAL RESTING RATE</string>
+    <string name="eval_badge_athletic">LOW / ATHLETIC</string>
+    <string name="eval_badge_good">HEALTHY NORMAL</string>
+    <string name="eval_badge_borderline">HIGH-NORMAL</string>
+    <string name="eval_badge_elevated">ELEVATED</string>
+    <string name="eval_badge_very_high">VERY ELEVATED</string>
+    <string name="eval_badge_attention">VERY LOW</string>
+
+    <string name="eval_title_optimal">Great resting heart rate</string>
+    <string name="eval_title_athletic">Low / athletic heart rate</string>
+    <string name="eval_title_normal">Healthy normal heart rate</string>
+    <string name="eval_title_high_normal">Upper end of normal range</string>
+    <string name="eval_title_elevated">Elevated heart rate</string>
+    <string name="eval_title_very_high">Significantly elevated rate</string>
+    <string name="eval_title_very_low">Very low heart rate (bradycardia)</string>
+
+    <string name="eval_detail_optimal">Your pulse sits in the healthiest band of the adult resting range (60–100 bpm), typically linked to good cardiovascular efficiency.</string>
+    <string name="eval_detail_athletic">Below 60 bpm is common and healthy in well-trained endurance athletes. If you do not train regularly, watch for symptoms like dizziness or fatigue.</string>
+    <string name="eval_detail_normal">Your heart rate is comfortably within the standard healthy adult resting range (60–100 bpm).</string>
+    <string name="eval_detail_high_normal">Still within 60–100 bpm, but near the upper limit. Mild stress, caffeine, poor sleep, or recent movement can raise it.</string>
+    <string name="eval_detail_elevated">Above the normal resting threshold (100 bpm). Normal after walking, exercise, or stress; unusual if you have been sitting calmly.</string>
+    <string name="eval_detail_very_high">Well above the resting range. Unless you just finished vigorous exercise, pause and monitor closely.</string>
+    <string name="eval_detail_very_low">Significantly below 60 bpm. While possible in elite athletes, check with a doctor if accompanied by lightheadedness or weakness.</string>
+
+    <string name="eval_rec_optimal">Recommendation: Keep up your habits. No concerns indicated by this reading.</string>
+    <string name="eval_rec_athletic">Recommendation: Good if you are physically active and feel fine; consult a doctor if you feel dizzy or fatigued.</string>
+    <string name="eval_rec_normal">Recommendation: Healthy result. Regular sleep, hydration, and aerobic activity keep it strong.</string>
+    <string name="eval_rec_high_normal">Recommendation: Rest calmly for 5 minutes, hydrate, and recheck if you want a true resting baseline.</string>
+    <string name="eval_rec_elevated">Recommendation: Sit quietly for 5 minutes and measure again. If it stays above 100 bpm at rest, consider medical advice.</string>
+    <string name="eval_rec_very_high">Recommendation: Rest immediately and recheck. Seek medical evaluation if high pulse persists at rest or with chest discomfort.</string>
+    <string name="eval_rec_very_low">Recommendation: Repeat while seated. Seek medical advice if you notice dizziness, fainting, or shortness of breath.</string>
+    <string name="eval_rec_repeat_tip">Note: Sample count was short or finger movement was detected—repeating for ~8 seconds still will improve accuracy.</string>
+
+    <string name="eval_stability_very_steady">• Rhythm: Very steady (±%1$d bpm variation)</string>
+    <string name="eval_stability_normal">• Rhythm: Normal variation (±%1$d bpm)</string>
+    <string name="eval_stability_irregular">• Rhythm: High variation (±%1$d bpm — possible finger motion)</string>
+    <string name="eval_stability_insufficient">• Rhythm: Short sample — not enough beats to judge regularity</string>
+
+    <string name="eval_hrv_relaxed">• HRV / Stress: Low stress / relaxed (RMSSD ~%1$d ms)</string>
+    <string name="eval_hrv_balanced">• HRV / Stress: Balanced / normal (RMSSD ~%1$d ms)</string>
+    <string name="eval_hrv_moderate_stress">• HRV / Stress: Moderate stress (RMSSD ~%1$d ms)</string>
+    <string name="eval_hrv_high_stress">• HRV / Stress: Elevated tension / stress (RMSSD ~%1$d ms)</string>
+    <string name="eval_hrv_insufficient">• HRV / Stress: Needs a longer steady reading (~15–20s)</string>
+
+    <string name="eval_reliability_high">• Quality: High reliability (%1$d clean samples in %2$ds)</string>
+    <string name="eval_reliability_medium">• Quality: Moderate reliability (%1$d samples in %2$ds)</string>
+    <string name="eval_reliability_low">• Quality: Low reliability (%1$d samples in %2$ds — hold ~8s)</string>
+
+    <string name="eval_baseline_same">• History: Consistent with your personal average (%1$d bpm)</string>
+    <string name="eval_baseline_higher">• History: +%1$d bpm above your usual average (%2$d bpm)</string>
+    <string name="eval_baseline_lower">• History: -%1$d bpm below your usual average (%2$d bpm)</string>
+    <string name="eval_baseline_first">• History: Saved as your initial personal baseline</string>
+
+    <string name="eval_range_format">Range: %1$d–%2$d bpm</string>
+    <string name="eval_precision_format">Precision: %1$d%%</string>
+    <string name="eval_disclaimer">Informational wellness estimate based on resting adult ranges (60–100 bpm); not a medical diagnosis.</string>
+    <string name="eval_btn_remeasure">Measure again</string>
+    <string name="eval_btn_ok">Got it</string>
+    <string name="zone_idle">--</string>
+    <string name="zone_resting">Resting</string>
+    <string name="zone_normal">Normal</string>
+    <string name="zone_elevated">Elevated</string>
+    <string name="zone_intense">Intense</string>
+
+    <string name="button_measure_heart_rate">Measure pulse</string>
     <string name="button_measure_heart_rate_stop">Stop measuring</string>
 
     <string name="body_sensors_permission_dialog_title">Body Sensors Permission Required</string>
@@ -16,7 +120,9 @@
     <string name="body_sensors_permission_dialog_go_to_settings">Go to Settings</string>
     <string name="cancel">Cancel</string>
 
-    <string name="about_description" translatable="false">This is a very simple Android app to measure your heart rate, using your phone\'s heart rate sensor. Optionally, it can also save measurements to an internal database.\n\nI mainly made this app because I wanted to get readings from the sensor without using Samsung Health. It should work with all phones that have an integrated heart rate sensor like the Samsung Galaxy S7, S8, S9, S10 and more.\n\nThis app is **unmaintained**, as I sadly no longer use a phone with a heart rate sensor. It is a very basic app, so it should still work fine for a long time.\n\nThis app is licensed under GPL-3.0.\n\nSource code:\nhttps://github.com/Eco-Gaming/HeartRateMonitor</string>
+    <string name="about_description" translatable="false">Native Android heart rate monitor built for devices with an integrated optical heart rate sensor (such as Samsung Galaxy S7, S8, S9, S10 and compatible phones).\n\nMeasurements are read directly from the hardware sensor and stored locally in an internal SQLite database—no Samsung Health or cloud account required.\n\nLicensed under GPL-3.0.</string>
+    <string name="about_version_badge">v2.0.0 · AMOLED Pulse</string>
+    <string name="about_sensor_tag">Optical Sensor Native</string>
 
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
@@ -26,13 +132,55 @@
     <string name="amoled_theme">AMOLED dark theme</string>
     <string name="amoled_theme_summary">Use AMOLED theme with a pure black background</string>
 
+    <string name="settings_measurement">Measurement</string>
+    <string name="auto_stop_title">Auto-stop after calibration</string>
+    <string name="auto_stop_summary">Finish, save, and show evaluation automatically after 10s calibration + 5s capture</string>
+    <string name="keep_screen_on_title">Keep screen awake</string>
+    <string name="keep_screen_on_summary">Prevent screen sleep while measuring</string>
+    <string name="beat_haptics_title">Heartbeat haptics</string>
+    <string name="beat_haptics_summary">Subtle vibration synced to each detected heartbeat</string>
+
     <string name="settings_history">History</string>
     <string name="save_history">Save history</string>
+    <string name="save_history_summary">Store finished readings locally in SQLite</string>
     <string name="clear_history">Clear history</string>
     <string name="clear_history_dialog_message">Clear all history?</string>
-    <string name="history_no_entries">No entries yet!</string>
+    <string name="history_no_entries">No measurements yet</string>
+    <string name="history_no_entries_sub">Start a reading on the Home screen and it will appear here automatically.</string>
+    <string name="history_summary_count">Records</string>
+    <string name="history_summary_avg">Average</string>
+    <string name="history_summary_last">Latest</string>
+    <string name="history_trend_title">Recent trend</string>
+    <string name="history_trend_band">Normal 60–100 bpm</string>
+    <string name="history_swipe_hint">Swipe left on a record to delete</string>
+    <string name="history_entry_deleted">Measurement deleted</string>
+    <string name="history_undo">Undo</string>
+
+    <string name="export_history">Export / Share</string>
+    <string name="export_dialog_title">Export history</string>
+    <string name="export_option_csv">Export CSV file (.csv)</string>
+    <string name="export_option_summary">Share text summary</string>
+    <string name="export_share_subject">Galaxy Pulse — Heart Rate History</string>
+    <string name="export_summary_header">Galaxy Pulse — Heart Rate Summary</string>
+    <string name="export_summary_stats">Records: %1$d | Avg: %2$d bpm | Min: %3$d | Max: %4$d</string>
 
     <string name="alert_dialog_show_history">Show history</string>
     <string name="alert_dialog_recent_measurements">Recent measurements:</string>
     <string name="alert_dialog_close">Close</string>
+
+    <string name="widget_description">Latest heart rate and quick scan button</string>
+    <string name="widget_no_data">No readings yet</string>
+    <string name="widget_btn_scan">Scan</string>
+    <string name="widget_btn_stop">Stop</string>
+    <string name="widget_scanning_notif">Scanning heart rate from widget...</string>
+    <string name="widget_scan_channel_name">Widget Heart Rate Scan</string>
+
+    <string name="settings_reminder">Daily Reminder</string>
+    <string name="reminder_enabled_title">Daily pulse reminder</string>
+    <string name="reminder_enabled_summary">Local offline notification to measure your resting pulse</string>
+    <string name="reminder_time_title">Reminder time</string>
+    <string name="reminder_channel_name">Daily Pulse Reminder</string>
+    <string name="reminder_channel_desc">Reminder to take your daily resting heart rate measurement</string>
+    <string name="reminder_notif_title">Time to check your pulse</string>
+    <string name="reminder_notif_body">Tap to open Galaxy Pulse and start measuring.</string>
 </resources>

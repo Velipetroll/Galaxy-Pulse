@@ -12,10 +12,21 @@
 #   public *;
 #}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Galaxy Pulse — R8 / ProGuard optimization rules
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Keep custom Android Views inflated from XML layouts
+-keep public class me.ecogaming.heartratemonitor.ui.** {
+    public <init>(android.content.Context);
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>(android.content.Context, android.util.AttributeSet, int);
+}
+
+# Keep Navigation Fragments referenced in nav_graph.xml
+-keep class me.ecogaming.heartratemonitor.fragments.** { *; }
+
+# Keep Widget Provider, Foreground Scan Service, and Reminder Receiver
+-keep class me.ecogaming.heartratemonitor.widget.** { *; }
+-keep class me.ecogaming.heartratemonitor.reminder.** { *; }
+
+# Preserve source/line info for readable crash reports
+-keepattributes SourceFile,LineNumberTable

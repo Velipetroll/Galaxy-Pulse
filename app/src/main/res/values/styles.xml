@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Preferences theme overlay to use new switch style, taken from Material Components Catalog example. -->
     <style name="ThemeOverlay.HeartRateMonitor.Preference" parent="PreferenceThemeOverlay">
         <item name="switchPreferenceCompatStyle">@style/Preference.SwitchPreferenceCompat.Catalog</item>
     </style>
 
     <style name="Preference.SwitchPreferenceCompat.Catalog" parent="Preference.SwitchPreferenceCompat.Material">
         <item name="android:widgetLayout">@layout/preference_material3_switch</item>
+    </style>
+
+    <style name="Widget.HeartRateMonitor.BottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/pulse_rose_indicator</item>
     </style>
 </resources>
