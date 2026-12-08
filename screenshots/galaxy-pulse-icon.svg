@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <defs>
+    <radialGradient id="amoledGlow" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#4C0D22" />
+      <stop offset="38%" stop-color="#290813" />
+      <stop offset="70%" stop-color="#100308" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+    <linearGradient id="heartGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185" />
+      <stop offset="50%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#E11D48" />
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="108" height="108" rx="26" ry="26" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect x="0" y="0" width="108" height="108" fill="url(#amoledGlow)" />
+    <path
+      d="M54,77.5 L50.5,74.3 C38.1,63.0 30,55.6 30,46.6 C30,39.2 35.8,33.5 43.2,33.5 C47.4,33.5 51.4,35.4 54,38.5 C56.6,35.4 60.6,33.5 64.8,33.5 C72.2,33.5 78,39.2 78,46.6 C78,55.6 69.9,63.0 57.5,74.3 L54,77.5 Z"
+      fill="url(#heartGrad)" />
+    <path
+      d="M33.5,53.5 L43.5,53.5 L47.2,44.0 L52.2,61.5 L57.0,48.0 L60.5,53.5 L74.5,53.5"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="3.2"
+      stroke-linecap="round"
+      stroke-linejoin="round" />
+  </g>
+</svg>

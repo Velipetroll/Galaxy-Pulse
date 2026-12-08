@@ -1,4 +1,8 @@
-﻿# Galaxy Pulse
+﻿<p align="left">
+  <img src="screenshots/galaxy-pulse-icon.svg" alt="Galaxy Pulse Icon" width="84" />
+</p>
+
+# Galaxy Pulse
 
 Monitor nativo de ritmo cardíaco en Android diseñado con interfaz **AMOLED Pulse** (`#000000`) para teléfonos con sensor óptico integrado (como Samsung Galaxy S7, S7 Edge, S8, S9, S10 y dispositivos compatibles), sin necesidad de Samsung Health ni cuentas en la nube.
 
