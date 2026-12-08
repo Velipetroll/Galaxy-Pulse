@@ -29,6 +29,12 @@ Monitor nativo de ritmo cardíaco en Android diseñado con interfaz **AMOLED Pul
 - **Recordatorio diario offline:** notificación local programable desde *Ajustes* (reprogramable tras reinicios).
 - **Optimización Release (R8):** build final minificada y con recorte de recursos (`~2.3 MB`).
 
+## Pruebas y dispositivo verificado
+
+- **Dispositivo de prueba:** Samsung Galaxy S7 Edge (`1440×2560` / `360×640dp`, pantalla Super AMOLED, sensor óptico integrado **MAXIM MAX86902**).
+- **Pruebas unitarias:** `./gradlew testDebugUnitTest` (`HeartRateAnalyzerTest`: calibración de 10 s, auto-detención, rechazo de picos atípicos y cálculo de HRV/RMSSD).
+- **Build Release:** `./gradlew assembleRelease` con optimización R8 (`minifyEnabled true` + `shrinkResources true`, APK final de `~2.3 MB`).
+
 ## Compilación
 
 ```bash
